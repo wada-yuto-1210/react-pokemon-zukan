@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# CYBER-DEX // 次世代ポケモン図鑑 (React + TypeScript + Tailwind CSS v4)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+ロトム図鑑 × SFホログラムHUDをテーマにフルリニューアルした次世代ポケモン図鑑アプリケーションです。
 
-Currently, two official plugins are available:
+## 主な機能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **サイバーHUD・ホログラムUI**: 18タイプごとの専用ネオンオーラ・カスタムSVGエンブレム・3Dチルト＆シマー光沢カード
+- **高速検索＆マルチフィルタ**: 日本語名（ひらがな・カタカナ両対応）、英語名、図鑑番号検索、18タイプ絞り込み、地方（世代）クイックジャンプ
+- **色違い（SHINY）＆ドット絵モード**: ワンクリックで全カードの表示スタイル（公式アートワーク / 色違い / ドット絵）を切り替え
+- **詳細アナリティクスHUD**:
+  - 6角形種族値レーダーチャート＆ランク付きステータスバー
+  - 複合タイプ自動計算による「弱点・耐性マトリクス（4倍〜0倍）」
+  - 分岐進化対応のインタラクティブ進化ツリー
+  - PokeAPI公式音声による「鳴き声（CRY）再生＆イコライザー」
+  - キーボード左右矢印キー (`←` `→`) による高速図鑑送り
+- **ゲット（お気に入り）管理**: `localStorage` に永続保存される捕捉リスト＆ランダム遭遇ボタン
 
-## React Compiler
+## セットアップ & 起動方法
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

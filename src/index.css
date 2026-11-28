@@ -1,8 +1,141 @@
-
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Noto Sans JP", sans-serif;
-  --color-brand: #ffcb05;
-  --color-brand-dark: #b98c00;
+  --font-sans: "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-display: "Orbitron", "Noto Sans JP", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cyber-bg: #070913;
+  --color-cyber-panel: #0d1326;
+  --color-brand: #38bdf8;
+  --color-brand-dark: #0284c7;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #070913;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+}
+
+/* Cyber grid background */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Subtle CRT / Hologram scanlines */
+.bg-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Floating animation for Pokemon artwork */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+/* Slow orbital spin */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spinSlow 32s linear infinite reverse;
+}
+
+/* Equalizer bars for cry audio */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eqPulse 0.45s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eqPulse 0.45s ease-in-out 0.12s infinite;
+}
+.animate-eq-3 {
+  animation: eqPulse 0.45s ease-in-out 0.24s infinite;
+}
+.animate-eq-4 {
+  animation: eqPulse 0.45s ease-in-out 0.08s infinite;
+}
+
+/* Shimmer loading effect */
+@keyframes cyberShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.cyber-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.12),
+    transparent
+  );
+  animation: cyberShimmer 1.6s infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070913;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
 }

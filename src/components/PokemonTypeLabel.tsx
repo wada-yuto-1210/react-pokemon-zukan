@@ -1,49 +1,31 @@
-
 import React from 'react';
-import { pokemonTypesMap } from '../pokemonTypesMap';
+import { getTypeStyle } from '../pokemonTypesMap';
+import TypeIcon from './TypeIcon';
 
-type PokemonTypeLabelProps = {
+interface PokemonTypeLabelProps {
   type: string;
-};
+  size?: 'sm' | 'md';
+}
 
-const getContrastingTextColor = (backgroundColor: string) => {
-  const toLinear = (offset: number) => {
-    const channel =
-      parseInt(backgroundColor.slice(offset, offset + 2), 16) / 255;
+const PokemonTypeLabel: React.FC<PokemonTypeLabelProps> = ({ type, size = 'md' }) => {
+  const style = getTypeStyle(type);
 
-    return channel <= 0.04045
-      ? channel / 12.92
-      : ((channel + 0.055) / 1.055) ** 2.4;
-  };
-
-  const luminance =
-    0.2126 * toLinear(1) +
-    0.7152 * toLinear(3) +
-    0.0722 * toLinear(5);
-
-  const blackContrast = (luminance + 0.05) / 0.05;
-  const whiteContrast = 1.05 / (luminance + 0.05);
-
-  return blackContrast >= whiteContrast ? '#000000' : '#ffffff';
-};
-
-const PokemonTypeLabel: React.FC<PokemonTypeLabelProps> = ({ type }) => {
-  const typeInfo = pokemonTypesMap.find(
-    (t) => t.jaType === type || t.type === type
-  );
-
-  const backgroundColor = typeInfo?.color ?? '#6b7280';
+  const sizeClasses =
+    size === 'sm'
+      ? 'px-2.5 py-0.5 text-[11px] gap-1'
+      : 'px-3.5 py-1 text-xs gap-1.5';
 
   return (
     <span
       style={{
-        backgroundColor,
-        color: getContrastingTextColor(backgroundColor),
+        background: `linear-gradient(135deg, ${style.gradientFrom}, ${style.gradientTo})`,
+        color: style.textColor,
+        boxShadow: `0 0 14px ${style.glow}`,
       }}
-      key={type}
-      className="px-3 py-1 rounded-full w-fit"
+      className={`inline-flex items-center justify-center rounded-full font-bold tracking-wider uppercase shadow-sm select-none ${sizeClasses}`}
     >
-      {typeInfo?.jaType ?? type}
+      <TypeIcon type={style.type} className={size === 'sm' ? 'w-3 h-3' : 'w-3.5 h-3.5'} />
+      <span>{style.jaType}</span>
     </span>
   );
 };
